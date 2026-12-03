@@ -25,13 +25,13 @@ code
 
 - In a UNIX-like system like Linux, the installation varies depending on the linux distribution:
     
-    - Debian/Ubuntu:
+    - Debian/Ubuntu/Mint:
     
     ```bash
     sudo apt update -y
     sudo apt install build-essential git -y
     ```
-    - Fedora/CentOS/RHEL:
+    - Fedora/CentOS/RHEL/Rocky:
     
     ```bash
     sudo dnf check-update
