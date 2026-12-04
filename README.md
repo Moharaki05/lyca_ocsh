@@ -93,3 +93,21 @@ code
     source ~/.bashrc # or .zshrc
     ```
 
+# Running Scripts with OCSH:
+
+- To run `ocsh` , you may need to specify the full path of the ELF binary built by make with `./bin/ocsh` and an `.ocsh` shell script  as the first positional argument, assuming we are in `~/lyca-ocsh/code`:
+
+    - Steps (Running with the full path):
+        
+        ```bash
+        cd ~/lyca-ocsh/code && make
+        ```
+        
+        ```bash
+        ./bin/ocsh file.ocsh
+        ```
+     - Steps (After Following the installation section):
+        
+        ```bash
+        ocsh file.ocsh
+        ```
