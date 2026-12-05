@@ -78,6 +78,7 @@ code
     echo 'export PATH="$HOME/bin:$PATH"' >> .bashrc # or .zshrc if you're using zsh
     source ~/.bashrc # if using zsh then use source ~/.zshrc
     ```
+- For more, run `make help` !
 
 # Uninstalling:
 

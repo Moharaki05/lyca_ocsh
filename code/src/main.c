@@ -1,5 +1,4 @@
 #include "main.h"
-#include "script.h"
 
 // Accept command-line arguments
 int main(int argc, char *argv[])
