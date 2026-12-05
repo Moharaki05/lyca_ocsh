@@ -1,4 +1,3 @@
-
 #include "pipeline.h"
 
 void runPipelines(char *segments[], int nseg, int background)
@@ -79,18 +78,18 @@ void runPipelines(char *segments[], int nseg, int background)
             }
 
             if (applyRedirections(inFile[i], outFile[i], append[i]) < 0)
-                exit(EXIT_FAILURE);
+                _exit(EXIT_FAILURE);
 
             lastStatus = 0;
 
             if (runBuiltins(argv[i], argc_[i]))
-                exit(lastStatus);
+                _exit(lastStatus);
 
             resolveAlias(argv[i]);
             execvp(argv[i][0], argv[i]);
 
             fprintf(stderr, "%s: Command not found.\n", argv[i][0]);
-            exit(127);
+            _exit(127);
         }
 
         pids[started++] = pid;
@@ -110,6 +109,7 @@ void runPipelines(char *segments[], int nseg, int background)
     // Background execution
     if (background && started == 1)
     {
+    	lastBgPid = pids[0];
         addbgjob(pids[0], segments[0]);
         lastStatus = 0;
         return;

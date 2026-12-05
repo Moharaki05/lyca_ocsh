@@ -26,7 +26,7 @@ int captureOutput(const char *cmd, char *out, size_t size){
 		char line[MAX_BUFFER];
 		snprintf(line, sizeof(line), "%s", cmd);
 		executeLine(line);
-		exit(lastStatus);
+		_exit(lastStatus);
 	}
 
 	//Parent process: read until EOF (every write end is closed)
