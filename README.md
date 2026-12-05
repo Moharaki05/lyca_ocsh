@@ -65,12 +65,21 @@ code
     ```bash
     make # Tip: use make run (if you prefer to build it and run it immediately) 
     ```
+    or if you prefer using LLVM C compilers:
+    
+    ```bash
+    make CC=clang # if you prefer using a LLVM compiler 
+    ```
+
 # Installation:
 
 - To install ``ocsh`` in your Linux machine with GNU Make:
     
     ```bash
     make install # before running it , verify if you're in ~/lyca_ocsh/code where the Makefile is stored
+
+* Tip: you can also use `make default` which combines 'all dep install'
+
     ```
 - After adding it you have to add `~/bin` to `$PATH` on your shell config file (zsh or bash):
     
@@ -78,6 +87,8 @@ code
     echo 'export PATH="$HOME/bin:$PATH"' >> .bashrc # or .zshrc if you're using zsh
     source ~/.bashrc # if using zsh then use source ~/.zshrc
     ```
+- Alternatively, you can use `make default PREFIX_BIN=/usr/bin/` as an exmaple to install it in `/usr/bin'
+
 - For more, run `make help` !
 
 # Uninstalling:
