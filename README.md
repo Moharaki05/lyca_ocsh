@@ -78,9 +78,8 @@ code
     ```bash
     make install # before running it , verify if you're in ~/lyca_ocsh/code where the Makefile is stored
 
-* Tip: you can also use `make default` which combines 'all dep install'
+* Tip: you can also use `make default` which combines `all dep install`
 
-    ```
 - After adding it you have to add `~/bin` to `$PATH` on your shell config file (zsh or bash):
     
     ```bash
