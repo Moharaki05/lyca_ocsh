@@ -14,7 +14,6 @@ OBJS := $(SRCS:.c=.o)
 
 all: $(PROGRAM)
 
-
 $(PROGRAM): $(OBJS) | $(BINDIR)
 	$(CC) $(CFLAGS) $(OBJS) -o $(PROGRAM)
 
@@ -28,15 +27,28 @@ run: all
 	PATH="$(CURDIR)/$(BINDIR):$$PATH" ./$(PROGRAM)
 
 clean:
+	@echo "(-) Removing ocsh object files.."
 	rm -f $(SRCDIR)/*.o
 	rm -f $(PROGRAM)
 
 install:
+	@echo "(+) Installing ocsh.."
 	install -d -m 755 ~/bin
 	mv ./bin/ocsh ~/bin
 
 uninstall:
+	@echo "(-) Uninstalling ocsh.."
 	[[ -d ~/bin ]] && rm -f ~/bin/ocsh
 
-.PHONY: all run clean install uninstall
+help:
+	@echo "-- Available make options: --"
+	@echo ""
+	@echo "* all	 	 - Builds ocsh (default build option)"
+	@echo "* install	 - Installs ocsh (in ~/bin)"
+	@echo "* uninstall 	 - Uninstalls ocsh from ~/bin"
+	@echo "* clean	 	 - Removes object files built by make"
+	@echo "* help	 	 - Displays help message and usage targets for make"
+
+
+.PHONY: all run clean install uninstall help
 
