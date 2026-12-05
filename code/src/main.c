@@ -6,6 +6,8 @@ int main(int argc, char *argv[])
 
     // Command Buffer
     char cmd[MAX_BUFFER];
+	// Reload config buffer
+    char rc[MAX_BUFFER];
 
     // Flush after every printf
     setbuf(stdout, NULL);
@@ -30,6 +32,9 @@ int main(int argc, char *argv[])
 
     if (resolve_ocshrc() == -1)
         return 1;
+
+    snprintf(rc, sizeof(rc), "%s/.ocshrc", getenv("HOME"));
+    runScript(rc);
 
     // Main REPL
     while (true)
