@@ -111,7 +111,7 @@ code
     - Steps (Running with the full path):
         
         ```bash
-        cd ~/lyca-ocsh/code && make
+        cd ~/lyca_ocsh/code && make
         ```
         
         ```bash
