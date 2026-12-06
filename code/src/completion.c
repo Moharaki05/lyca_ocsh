@@ -125,9 +125,10 @@ static void insertText(char *buf, size_t *length, size_t size, const char *s, si
 	buf[*length] = '\0';
 }
 
-static void setLine(const char *prompt, char *buf, size_t *length, size_t size, const char *text){
+static void setLine(const char *prompt, char *buf, size_t *length, size_t *cursor, size_t size, const char *text){
 	snprintf(buf, size, "%s", text);
 	*length = strlen(buf);
+	*cursor = *length;
 	writeOut("\r\033[K", 4);	// back to column 0, clear the line
 	writeOut(prompt, strlen(prompt));
 	writeOut(buf, *length);	
@@ -140,7 +141,8 @@ static void redrawLine(const char *prompt, const char *buf, size_t length, size_
 
 	// Replace the cursor before the following characters
 	for (size_t i = cursor; i < length; i++)
-		writeOut("\033[D", 3);
+		if (((unsigned char)buf[i] & 0xC0) != 0x80)
+			writeOut("\033[D", 3);
 }
 
 //Handling events when Tab is pressed
@@ -224,8 +226,7 @@ int readLine(const char *prompt, char *buf, size_t size){
 		int ready = poll(&pfd, 1, 200);
 		if (ready == 0 || (ready < 0 && errno == EINTR)) { //timeout or signal
 			if(checkbgjobs() > 0){
-				writeOut(prompt, strlen(prompt));
-				writeOut(buf, length);
+				redrawLine(prompt, buf, length, cursor);
 			}
 			continue;
 		}
@@ -291,13 +292,13 @@ int readLine(const char *prompt, char *buf, size_t size){
 						snprintf(draft, sizeof(draft), "%s", buf); //keep what was being typed
 					}
 					histPos--;
-					setLine(prompt, buf, &length, size, historyGet(histPos));
+					setLine(prompt, buf, &length, &cursor, size, historyGet(histPos));
 				}
 			}
 			else if (final == 'B') { //Down : newer entry
 				if (histPos < historyCount()) {
 					histPos++;
-					setLine(prompt, buf, &length, size, histPos == historyCount() ? draft : historyGet(histPos));
+					setLine(prompt, buf, &length, &cursor, size, histPos == historyCount() ? draft : historyGet(histPos));
 				}
 			}
 			else if (final == 'D') { //Left : move cursor to the left

@@ -42,7 +42,7 @@ void default_content(char* filename){
 	   return;
    }
 
-   fprintf(ocshrc, "figlet \"OCSH\" -> cowsay -n -f tux");
+   fprintf(ocshrc, "figlet OCSH -> cowsay -n -f tux");
    fclose(ocshrc);
 
 }
