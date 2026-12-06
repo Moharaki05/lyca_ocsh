@@ -106,7 +106,7 @@ code
 
 # Running Scripts with OCSH:
 
-- To run `ocsh` , you may need to specify the full path of the ELF binary built by make with `./bin/ocsh` and an `.ocsh` shell script  as the first positional argument, assuming we are in `~/lyca-ocsh/code`:
+- To run `ocsh` , you may need to specify the full path of the ELF binary built by make with `./bin/ocsh` and an `.ocsh` shell script  as the first positional argument, assuming we are in `~/lyca_ocsh/code`:
 
     - Steps (Running with the full path):
         
