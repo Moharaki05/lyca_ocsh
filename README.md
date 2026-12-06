@@ -170,3 +170,4 @@ code
                 <instructions/commands>
             end
             ```
+ *`ocsh` was tested in WSL (Ubuntu), Fedora, Arch, Debian !
