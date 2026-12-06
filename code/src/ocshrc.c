@@ -34,6 +34,19 @@ void check_ocshrc(char* filename){
 
 }
 
+void default_content(char* filename){
+   
+   FILE* ocshrc = fopen(filename, "w+");
+
+   if(!ocshrc) {
+	   return;
+   }
+
+   fprintf(ocshrc, "figlet \"OCSH\" -> cowsay -n -f tux");
+   fclose(ocshrc);
+
+}
+
 int resolve_ocshrc(void){
    
    char* home = getenv("HOME"); /* getting home path from $HOME */
@@ -45,6 +58,7 @@ int resolve_ocshrc(void){
    snprintf(filename, MAX_BUFFER, "%s/.ocshrc", home); 
 
    check_ocshrc(filename);
+   default_content(filename);
 
    free(filename); /* freeing memory after usage */
    filename = NULL; /* as a safety consideration, we need to stop unattended behaviours from dangling pointers */

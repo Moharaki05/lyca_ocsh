@@ -1,4 +1,3 @@
-
 #include "sighandle.h"
 
 volatile sig_atomic_t g_child_chg = 0;

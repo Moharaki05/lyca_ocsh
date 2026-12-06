@@ -1,4 +1,4 @@
-#include "ocsh.h"
+#include "jobs.h"
 
 struct bgjob bgjobs[MAX_JOBS];
 int bgjobc = 0;
