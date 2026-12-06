@@ -133,6 +133,16 @@ static void setLine(const char *prompt, char *buf, size_t *length, size_t size, 
 	writeOut(buf, *length);	
 }
 
+static void redrawLine(const char *prompt, const char *buf, size_t length, size_t cursor){
+	writeOut("\r\033[K", 4);	// back to column 0, clear the line
+	writeOut(prompt, strlen(prompt));
+	writeOut(buf, length);
+
+	// Replace the cursor before the following characters
+	for (size_t i = cursor; i < length; i++)
+		writeOut("\033[D", 3);
+}
+
 //Handling events when Tab is pressed
 static void handleTab(const char *prompt, char *buf, size_t *length, size_t size) {
 	//Start of the word being typed
@@ -202,6 +212,7 @@ int readLine(const char *prompt, char *buf, size_t size){
 
 	writeOut(prompt, strlen(prompt));
 	size_t length = 0;
+	size_t cursor = 0;
 	buf[0] = '\0';
 	int result = 1;
 	int histPos = historyCount();
@@ -246,21 +257,28 @@ int readLine(const char *prompt, char *buf, size_t size){
 		else if (c == 3) { //Ctrl+C : drop the line
 			writeOut("^C\n", 3);
 			length = 0;
+			cursor = 0;
 			buf[0] = '\0';
 			break;
 		}
 		else if (c == 127 || c == 8) { //Backspace
-			if(length > 0){
-				//Remove a whole UTF-8 character
-				while(length > 0 && ((unsigned char)buf[length - 1] & 0xC0) == 0x80)
-					length--;
-				if (length > 0) length--;
-				buf[length] = '\0';
-				writeOut("\b \b", 3);
+			if (cursor > 0){
+				size_t start = cursor - 1;
+				while (start > 0 && ((unsigned int)buf[start] & 0xC0) == 0x80)
+					start--;
+				
+				size_t removed = cursor - start;
+				memmove(buf + start, buf + cursor, length - cursor + 1);
+				length -= removed;
+				cursor = start;
+				redrawLine(prompt, buf, length, cursor);
 			}
 		}
 		else if (c == '\t') {
-			handleTab(prompt, buf, &length, size);
+			if(cursor == length) {
+				handleTab(prompt, buf, &length, size);
+				cursor = length;
+			}
 		}
 		else if (c == 27){
 			unsigned char s, final = 0;
@@ -276,18 +294,35 @@ int readLine(const char *prompt, char *buf, size_t size){
 					setLine(prompt, buf, &length, size, historyGet(histPos));
 				}
 			}
-			else if (final == 'B') {
+			else if (final == 'B') { //Down : newer entry
 				if (histPos < historyCount()) {
 					histPos++;
 					setLine(prompt, buf, &length, size, histPos == historyCount() ? draft : historyGet(histPos));
 				}
 			}
+			else if (final == 'D') { //Left : move cursor to the left
+				if(cursor > 0){
+					cursor--;
+					while(cursor > 0 && ((unsigned int)buf[cursor] & 0xC0) == 0x80)
+						cursor--;
+					writeOut("\033[D", 3);
+				}
+			}
+			else if (final == 'C') { //Right : move cursor to the right
+				if(cursor < length){
+					cursor++;
+					while(cursor < length && ((unsigned int)buf[cursor] & 0xC0) == 0x80)
+						cursor++;
+					writeOut("\033[C", 3);
+				}
+			}
 		}
 		else if (c >= 32) { //Printable character (or part of a UTF-8 one)
 			if (length < size - 1){
-				buf[length++] = (char)c;
-				buf[length] = '\0';
-				writeOut((const char *)&c, 1);
+				memmove(buf + cursor + 1, buf + cursor, length - cursor + 1);
+				buf[cursor++] = (char)c;
+				length++;
+				redrawLine(prompt, buf, length, cursor);
 			}
 		}
 	}
