@@ -86,7 +86,7 @@ code
     echo 'export PATH="$HOME/bin:$PATH"' >> .bashrc # or .zshrc if you're using zsh
     source ~/.bashrc # if using zsh then use source ~/.zshrc
     ```
-- Alternatively, you can use `make default PREFIX_BIN=/usr/bin/` as an exmaple to install it in `/usr/bin'
+- Alternatively, you can use `make default PREFIX_BIN=/usr/bin/` as an example to install it in `/usr/bin'
 
 - For more, run `make help` !
 
