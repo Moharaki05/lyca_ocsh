@@ -122,3 +122,51 @@ code
         ```bash
         ocsh file.ocsh
         ```
+
+     - Comments :
+        * Comments in `ocsh` are similar to GNU `bash` to "# example.com"
+
+     
+     - Variable Assignment:
+
+        * similarly to GNU `bash`, `ocsh` variables are assigned with following way : `foo="hello world"`
+    
+
+     - Variable Expansions:
+
+        * Done the same way in GNU `bash` with : `$foo`
+
+     - Conditions :
+
+        - Conditions are different in `ocsh`, they don't follow the GNU `bash` way :
+
+            ```bash
+            if <condition>
+            then
+                <instructions/commands>
+            else if <condition>
+            then
+                <instructions/commands>
+            else
+                <instructions/commands>
+            end
+            ```
+     - Loops:
+
+        - For Loops:
+            
+            ```bash
+            for <variable> in <values>
+            do
+                <intructions/commands>
+            end        
+            ```
+
+        - While Loops:
+            
+            ```bash
+            while <condition>
+            do
+                <instructions/commands>
+            end
+            ```
