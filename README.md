@@ -134,7 +134,7 @@ code
 
      - Variable Expansions:
 
-        * Done the same way in GNU `bash` with : `$foo`
+        * Done the same way as GNU `bash` with : `$foo`
 
      - Conditions :
 
