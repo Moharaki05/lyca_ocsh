@@ -86,7 +86,7 @@ code
     echo 'export PATH="$HOME/bin:$PATH"' >> .bashrc # or .zshrc if you're using zsh
     source ~/.bashrc # if using zsh then use source ~/.zshrc
     ```
-- Alternatively, you can use `make default PREFIX_BIN=/usr/bin/` as an exmaple to install it in `/usr/bin'
+- Alternatively, you can use `make default PREFIX_BIN=/usr/bin/` as an example to install it in `/usr/bin'
 
 - For more, run `make help` !
 
@@ -106,12 +106,12 @@ code
 
 # Running Scripts with OCSH:
 
-- To run `ocsh` , you may need to specify the full path of the ELF binary built by make with `./bin/ocsh` and an `.ocsh` shell script  as the first positional argument, assuming we are in `~/lyca-ocsh/code`:
+- To run `ocsh` , you may need to specify the full path of the ELF binary built by make with `./bin/ocsh` and an `.ocsh` shell script  as the first positional argument, assuming we are in `~/lyca_ocsh/code`:
 
     - Steps (Running with the full path):
         
         ```bash
-        cd ~/lyca-ocsh/code && make
+        cd ~/lyca_ocsh/code && make
         ```
         
         ```bash
@@ -122,3 +122,51 @@ code
         ```bash
         ocsh file.ocsh
         ```
+
+     - Comments :
+        * Comments in `ocsh` are similar to GNU `bash` to "# example.com"
+
+     
+     - Variable Assignment:
+
+        * similarly to GNU `bash`, `ocsh` variables are assigned with following way : `foo="hello world"`
+    
+
+     - Variable Expansions:
+
+        * Done the same way as GNU `bash` with : `$foo`
+
+     - Conditions :
+
+        - Conditions are different in `ocsh`, they don't follow the GNU `bash` way :
+
+            ```bash
+            if <condition>
+            then
+                <instructions/commands>
+            else if <condition>
+            then
+                <instructions/commands>
+            else
+                <instructions/commands>
+            end
+            ```
+     - Loops:
+
+        - For Loops:
+            
+            ```bash
+            for <variable> in <values>
+            do
+                <intructions/commands>
+            end        
+            ```
+
+        - While Loops:
+            
+            ```bash
+            while <condition>
+            do
+                <instructions/commands>
+            end
+            ```
