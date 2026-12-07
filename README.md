@@ -138,7 +138,7 @@ code
 
      - Conditions :
 
-        - Conditions are different in `ocsh`, they don't follow the GNU `bash` way :
+        - Conditions are different in `ocsh`, they don't follow the GNU `bash` way but it has `-gt`, `-lt`, `-eq`, `-le` , `-ge` support to be used in conditions and loops :
 
             ```bash
             if <condition>
