@@ -71,6 +71,12 @@ code
     make CC=clang # if you prefer using a LLVM compiler 
     ```
 
+    * Tip : if you have low-end device, it's recommended to compile with all threads and this is achieved with :
+    
+    ```bash
+    make -j$(nproc)
+    ```
+
 # Installation:
 
 - To install ``ocsh`` in your Linux machine with GNU Make:
