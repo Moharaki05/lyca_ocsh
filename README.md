@@ -4,7 +4,9 @@ A simple POSIX compliant shell competitor to bash and zsh using C
 
 # Demo
 
-![Demo](demo/demo_video.mp4)
+![Preview](assets/demo_asset.png)
+
+![Link to the demo video](assets/demo_video.mp4)
 
 # Directory Structure:
 
