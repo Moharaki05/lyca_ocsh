@@ -8,6 +8,7 @@ void siginthandle(int sig)
     (void)sig;
     g_sigint_rcvd = 1;
     write(STDOUT_FILENO, "\n", 1);
+    lastStatus = 130;
 }
 
 void sigchldhandle(int sig)
