@@ -6,7 +6,7 @@ A simple POSIX compliant shell competitor to bash and zsh using C
 
 ![Preview](assets/demo_asset.png)
 
-![Link to the demo video](assets/demo_video.mp4)
+![Download the demo video](https://github.com/Moharaki05/lyca_ocsh/raw/refs/heads/main/assets/demo_video.mp4)
 
 # Directory Structure:
 
