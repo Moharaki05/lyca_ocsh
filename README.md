@@ -2,6 +2,10 @@
 
 A simple POSIX compliant shell competitor to bash and zsh using C
 
+# Demo
+
+![Demo](demo/demo_video.mp4)
+
 # Directory Structure:
 
 ```
@@ -44,6 +48,12 @@ code
     sudo pacman -Syu
     sudo pacman -S --needed base-devel git 
     ```  
+    
+    - MacOS:
+
+    ```bash
+    brew install gcc make
+    ```
 
 # Building Process:
 
