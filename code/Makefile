@@ -7,6 +7,8 @@ BINDIR := bin
 BUILDDIR := build
 DEPS := figlet cowsay
 PREFIX_BIN := ~/bin
+KERNEL := $(shell uname)
+
 
 PROGRAM := $(BINDIR)/ocsh
 
@@ -55,23 +57,28 @@ BREW := $(call check-cmd,brew)
 
 dep:
 ifeq ($(APT),1)
+	@echo "* Kernel: $(KERNEL)"
 	@echo "Installing dependencies..."
 	@sudo apt update
 	@sudo apt install cowsay figlet -y
 else ifeq ($(DNF),1)
+	@echo "* Kernel: $(KERNEL)"
 	@echo "Installing dependencies..."
 	@sudo dnf update
 	@sudo dnf in cowsay figlet -y
 else ifeq ($(PACMAN),1)
+	@echo "* Kernel: $(KERNEL)"
 	@echo "Installing dependencies..."
 	@sudo pacman -Syu
 	@sudo pacman -S cowsay figlet
 else ifeq ($(BREW),1)
+	@echo "* Kernel: $(KERNEL)"
 	@echo "Installing dependencies..."
 	@brew update
 	@brew install cowsay figlet
 else
-	@echo "Your package manager is not supported"
+	@echo "* Kernel: $(KERNEL)"
+	@echo "Your system  is not supported"
 	@exit 1
 endif
 
